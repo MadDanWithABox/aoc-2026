@@ -1,6 +1,7 @@
 """Advent of Code 2026 - Day 2, Part 1."""
 
-from aoc_utils import  chars
+from aoc_utils import chars
+from day2.ring_animation import animate_program
 
 
 def solve(raw_input: str) -> str | int:
@@ -19,10 +20,6 @@ def solve(raw_input: str) -> str | int:
         steps_made=0
     return total_steps_made
 
-# Optional: build NiceGUI elements to visualise the puzzle. Called after a
-# successful run, inside the result card, with the same input.
-#
-# from nicegui import ui
-#
-# def visualize(raw_input: str) -> None:
-#     ui.label("Hello from Part 1")
+def visualize(raw_input: str) -> None:
+    """Reuse Part 2's ring animation, but with the program in its original order."""
+    animate_program(chars(raw_input), title="Original program")
