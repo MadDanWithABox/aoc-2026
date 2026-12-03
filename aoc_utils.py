@@ -36,6 +36,9 @@ def integers(text: str) -> list[int]:
     """Extract every (optionally negative) integer from a string."""
     return [int(match) for match in INTEGER_PATTERN.findall(text)]
 
+def chars(raw_input: str) -> list[str]:
+    """split raw input into unique characters"""
+    return list(raw_input)
 
 # --- Grids -------------------------------------------------------------------
 
