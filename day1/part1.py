@@ -1,7 +1,12 @@
 """Advent of Code 2026 - Day 1, Part 1."""
 
-from aoc_utils import lines
+import math
 from collections import Counter
+
+from nicegui import ui
+
+from aoc_utils import lines
+from day1.train_ascii import ascii_train_frames, show_ascii_animation
 
 
 def solve(raw_input: str) -> str | int:
@@ -15,10 +20,15 @@ def solve(raw_input: str) -> str | int:
     return ans
 
 
-# Optional: build NiceGUI elements to visualise the puzzle. Called after a
-# successful run, inside the result card, with the same input.
-#
-# from nicegui import ui
-#
-# def visualize(raw_input: str) -> None:
-#     ui.label("Hello from Part 1")
+def visualize(raw_input: str) -> None:
+    """The three most common values ride the express into the station."""
+    picks = Counter(lines(raw_input)).most_common(3)
+    carriage_labels = [
+        (f"#{rank}: {value}", f"seen {count}x")
+        for rank, (value, count) in enumerate(picks, start=1)
+    ]
+    frames = ascii_train_frames(carriage_labels, engine_name="EXPRESS")
+    show_ascii_animation(frames)
+
+    product = math.prod(int(value) for value, _ in picks)
+    ui.label(f"Most common: {' × '.join(value for value, _ in picks)} = {product}")
